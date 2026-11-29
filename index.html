@@ -17,6 +17,7 @@
   <meta name="geo.placename" content="Aritaguá, Ilhéus, Bahia" />
 
   <link rel="icon" type="image/svg+xml" href="/assets/img/web/favicon.svg" />
+  <link rel="preload" as="image" type="image/avif" imagesrcset="/assets/img/web/fila-brasileiro-hero-800.avif 800w, /assets/img/web/fila-brasileiro-hero-1600.avif 1600w" imagesizes="100vw" fetchpriority="high" />
 
   <!-- Open Graph / WhatsApp / Facebook -->
   <meta property="og:type" content="website" />
@@ -25,8 +26,8 @@
   <meta property="og:url" content="https://guardioesdoconduru.com/" />
   <meta property="og:title" content="Guardiões do Conduru — Criação Especializada de Fila Brasileiro" />
   <meta property="og:description" content="Linhagem pura CBKC/FCI criada livre na Mata Atlântica baiana. Guarda leonina para fazendas, haras e residências de alto padrão, com devoção natural à família." />
-  <meta property="og:image" content="https://guardioesdoconduru.com/assets/img/web/og-guardioes-do-conduru-fila-brasileiro.jpg" />
-  <meta property="og:image:secure_url" content="https://guardioesdoconduru.com/assets/img/web/og-guardioes-do-conduru-fila-brasileiro.jpg" />
+  <meta property="og:image" content="https://guardioesdoconduru.com/assets/img/web/og-guardioes-do-conduru.jpg" />
+  <meta property="og:image:secure_url" content="https://guardioesdoconduru.com/assets/img/web/og-guardioes-do-conduru.jpg" />
   <meta property="og:image:type" content="image/jpeg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
@@ -37,7 +38,7 @@
   <meta name="twitter:url" content="https://guardioesdoconduru.com/" />
   <meta name="twitter:title" content="Guardiões do Conduru — Criação Especializada de Fila Brasileiro" />
   <meta name="twitter:description" content="Canil registrado CBKC/FCI na Mata Atlântica, Bahia. Seleção de elite em temperamento familiar, guarda territorial e envio nacional para todo o Brasil." />
-  <meta name="twitter:image" content="https://guardioesdoconduru.com/assets/img/web/og-guardioes-do-conduru-fila-brasileiro.jpg" />
+  <meta name="twitter:image" content="https://guardioesdoconduru.com/assets/img/web/og-guardioes-do-conduru.jpg" />
   <meta name="twitter:image:alt" content="Fila Brasileiro da criação especializada Guardiões do Conduru na Mata Atlântica, Bahia" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -70,7 +71,7 @@
         "url": "https://guardioesdoconduru.com/",
         "email": "info@guardioesdoconduru.com",
         "telephone": "+33 7 80 86 75 29",
-        "image": "https://guardioesdoconduru.com/assets/img/web/og-guardioes-do-conduru-fila-brasileiro.jpg",
+        "image": "https://guardioesdoconduru.com/assets/img/web/og-guardioes-do-conduru.jpg",
         "logo": "https://guardioesdoconduru.com/assets/img/web/favicon.svg",
         "priceRange": "$$$$",
         "description": "Canil registrado CBKC (94638) / FCI (439/26) dedicado à criação especializada de Fila Brasileiro de linhagem pura em liberdade na Mata Atlântica da Bahia (Aritaguá, Ilhéus — Lagoa Encantada e Serra do Conduru).",
@@ -240,15 +241,28 @@
     <!-- BLOCO 1: HERO EDITORIAL -->
     <section class="hero" id="inicio" aria-label="Apresentação institucional">
       <div class="hero-media">
-        <img
-          class="hero-img"
-          src="/assets/img/web/fila-brasileiro-guardioes-do-conduru-hero.webp"
-          alt="Fila Brasileiro tigrado da criação especializada Guardiões do Conduru avançando livre na Mata Atlântica em Ilhéus, Bahia"
-          width="1920"
-          height="1080"
-          fetchpriority="high"
-          decoding="async"
-        />
+        <picture class="hero-picture">
+          <source
+            type="image/avif"
+            srcset="/assets/img/web/fila-brasileiro-hero-800.avif 800w, /assets/img/web/fila-brasileiro-hero-1600.avif 1600w"
+            sizes="100vw"
+          />
+          <source
+            type="image/webp"
+            srcset="/assets/img/web/fila-brasileiro-hero-800.webp 800w, /assets/img/web/fila-brasileiro-hero-1600.webp 1600w"
+            sizes="100vw"
+          />
+          <img
+            class="hero-img"
+            src="/assets/img/web/fila-brasileiro-hero-1600.webp"
+            alt="Fila Brasileiro tigrado da criação especializada Guardiões do Conduru avançando livre na Mata Atlântica em Ilhéus, Bahia"
+            width="1600"
+            height="900"
+            loading="eager"
+            fetchpriority="high"
+            decoding="async"
+          />
+        </picture>
       </div>
       <div class="hero-overlay"></div>
 
@@ -288,14 +302,26 @@
       <div class="wrap">
         <div class="split reverse">
           <div class="media reveal">
-            <img
-              src="/assets/img/web/fila-brasileiro-mata-atlantica-territorio-guardioes-do-conduru.webp"
-              alt="Fila Brasileiro tigrado em liberdade na Mata Atlântica da região da Lagoa Encantada e Serra do Conduru, Aritaguá, Ilhéus, Bahia"
-              width="800"
-              height="960"
-              loading="lazy"
-              decoding="async"
-            />
+            <picture>
+              <source
+                type="image/avif"
+                srcset="/assets/img/web/fila-brasileiro-territorio-mata-640.avif 640w, /assets/img/web/fila-brasileiro-territorio-mata-1200.avif 1200w"
+                sizes="(max-width: 859px) 92vw, 44vw"
+              />
+              <source
+                type="image/webp"
+                srcset="/assets/img/web/fila-brasileiro-territorio-mata-640.webp 640w, /assets/img/web/fila-brasileiro-territorio-mata-1200.webp 1200w"
+                sizes="(max-width: 859px) 92vw, 44vw"
+              />
+              <img
+                src="/assets/img/web/fila-brasileiro-territorio-mata-1200.webp"
+                alt="Fila Brasileiro tigrado em liberdade na Mata Atlântica da região da Lagoa Encantada e Serra do Conduru, Aritaguá, Ilhéus, Bahia"
+                width="900"
+                height="1200"
+                loading="lazy"
+                decoding="async"
+              />
+            </picture>
             <div class="media-frame"></div>
           </div>
 
@@ -374,15 +400,27 @@
           <!-- 1. Jamal -->
           <article class="dog-card reveal" data-sex="macho" data-coat="baio">
             <div class="dog-media">
-              <img
-                class="pos-ia-jamal"
-                src="/assets/img/web/modelo-ia-provisorio-fila-brasileiro-jamal-macho-baio.webp"
-                alt="Foto-modelo ilustrativa (IA) aguardando fotografia oficial do exemplar Jamal Faruck do Maranguape, macho baio"
-                width="800"
-                height="1000"
-                loading="lazy"
-                decoding="async"
-              />
+              <picture>
+                <source
+                  type="image/avif"
+                  srcset="/assets/img/web/modelo-ia-jamal-baio-640.avif 640w, /assets/img/web/modelo-ia-jamal-baio-1200.avif 1200w"
+                  sizes="(max-width: 639px) 92vw, (max-width: 1179px) 46vw, 24vw"
+                />
+                <source
+                  type="image/webp"
+                  srcset="/assets/img/web/modelo-ia-jamal-baio-640.webp 640w, /assets/img/web/modelo-ia-jamal-baio-1200.webp 1200w"
+                  sizes="(max-width: 639px) 92vw, (max-width: 1179px) 46vw, 24vw"
+                />
+                <img
+                  class="pos-ia-jamal"
+                  src="/assets/img/web/modelo-ia-jamal-baio-1200.webp"
+                  alt="Foto-modelo ilustrativa (IA) aguardando fotografia oficial do exemplar Jamal Faruck do Maranguape, macho baio"
+                  width="900"
+                  height="1200"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </picture>
               <div class="dog-ai-badge">Foto-modelo ilustrativa (IA) — aguardando fotografia oficial do exemplar</div>
             </div>
             <div class="dog-body">
@@ -414,15 +452,27 @@
           <!-- 2. Eitan -->
           <article class="dog-card reveal" data-sex="macho" data-coat="dourado">
             <div class="dog-media">
-              <img
-                class="pos-eitan-retrato"
-                src="/assets/img/web/fila-brasileiro-eitan-macho-dourado-retrato-guardioes-do-conduru.webp"
-                alt="Retrato do Fila Brasileiro macho dourado Eitan Faruck do Maranguape, linhagem CBKC e FCI — Guardiões do Conduru"
-                width="800"
-                height="1000"
-                loading="lazy"
-                decoding="async"
-              />
+              <picture>
+                <source
+                  type="image/avif"
+                  srcset="/assets/img/web/fila-brasileiro-eitan-dourado-retrato-640.avif 640w, /assets/img/web/fila-brasileiro-eitan-dourado-retrato-1200.avif 1200w"
+                  sizes="(max-width: 639px) 92vw, (max-width: 1179px) 46vw, 24vw"
+                />
+                <source
+                  type="image/webp"
+                  srcset="/assets/img/web/fila-brasileiro-eitan-dourado-retrato-640.webp 640w, /assets/img/web/fila-brasileiro-eitan-dourado-retrato-1200.webp 1200w"
+                  sizes="(max-width: 639px) 92vw, (max-width: 1179px) 46vw, 24vw"
+                />
+                <img
+                  class="pos-eitan-retrato"
+                  src="/assets/img/web/fila-brasileiro-eitan-dourado-retrato-1200.webp"
+                  alt="Retrato do Fila Brasileiro macho dourado Eitan Faruck do Maranguape, linhagem CBKC e FCI — Guardiões do Conduru"
+                  width="675"
+                  height="1200"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </picture>
             </div>
             <div class="dog-body">
               <div class="dog-meta-top">
@@ -453,15 +503,27 @@
           <!-- 3. Balthazar -->
           <article class="dog-card reveal" data-sex="macho" data-coat="tigrado">
             <div class="dog-media">
-              <img
-                class="pos-balthazar-perfil"
-                src="/assets/img/web/fila-brasileiro-balthazar-macho-tigrado-perfil-guardioes-do-conduru.webp"
-                alt="Fila Brasileiro macho tigrado Balthazar Faruck do Maranguape em postura atenta de guarda — Guardiões do Conduru"
-                width="800"
-                height="1000"
-                loading="lazy"
-                decoding="async"
-              />
+              <picture>
+                <source
+                  type="image/avif"
+                  srcset="/assets/img/web/fila-brasileiro-balthazar-tigrado-perfil-640.avif 640w, /assets/img/web/fila-brasileiro-balthazar-tigrado-perfil-1200.avif 1200w"
+                  sizes="(max-width: 639px) 92vw, (max-width: 1179px) 46vw, 24vw"
+                />
+                <source
+                  type="image/webp"
+                  srcset="/assets/img/web/fila-brasileiro-balthazar-tigrado-perfil-640.webp 640w, /assets/img/web/fila-brasileiro-balthazar-tigrado-perfil-1200.webp 1200w"
+                  sizes="(max-width: 639px) 92vw, (max-width: 1179px) 46vw, 24vw"
+                />
+                <img
+                  class="pos-balthazar-perfil"
+                  src="/assets/img/web/fila-brasileiro-balthazar-tigrado-perfil-1200.webp"
+                  alt="Fila Brasileiro macho tigrado Balthazar Faruck do Maranguape em postura atenta de guarda — Guardiões do Conduru"
+                  width="675"
+                  height="1200"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </picture>
             </div>
             <div class="dog-body">
               <div class="dog-meta-top">
@@ -492,15 +554,27 @@
           <!-- 4. Isis -->
           <article class="dog-card reveal" data-sex="femea" data-coat="baio">
             <div class="dog-media">
-              <img
-                class="pos-isis-perfil"
-                src="/assets/img/web/fila-brasileiro-isis-femea-baio-perfil-guardioes-do-conduru.webp"
-                alt="Perfil da matriz de Fila Brasileiro baia Isis Faruck do Maranguape, registro CBKC e FCI — Guardiões do Conduru"
-                width="800"
-                height="1000"
-                loading="lazy"
-                decoding="async"
-              />
+              <picture>
+                <source
+                  type="image/avif"
+                  srcset="/assets/img/web/fila-brasileiro-isis-baio-perfil-640.avif 640w, /assets/img/web/fila-brasileiro-isis-baio-perfil-1200.avif 1200w"
+                  sizes="(max-width: 639px) 92vw, (max-width: 1179px) 46vw, 24vw"
+                />
+                <source
+                  type="image/webp"
+                  srcset="/assets/img/web/fila-brasileiro-isis-baio-perfil-640.webp 640w, /assets/img/web/fila-brasileiro-isis-baio-perfil-1200.webp 1200w"
+                  sizes="(max-width: 639px) 92vw, (max-width: 1179px) 46vw, 24vw"
+                />
+                <img
+                  class="pos-isis-perfil"
+                  src="/assets/img/web/fila-brasileiro-isis-baio-perfil-1200.webp"
+                  alt="Perfil da matriz de Fila Brasileiro baia Isis Faruck do Maranguape, registro CBKC e FCI — Guardiões do Conduru"
+                  width="1200"
+                  height="675"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </picture>
             </div>
             <div class="dog-body">
               <div class="dog-meta-top">
@@ -531,15 +605,27 @@
           <!-- 5. Athena -->
           <article class="dog-card reveal" data-sex="femea" data-coat="tigrado">
             <div class="dog-media">
-              <img
-                class="pos-athena-gramado"
-                src="/assets/img/web/fila-brasileiro-athena-femea-tigrado-gramado-guardioes-do-conduru.webp"
-                alt="Fila Brasileiro fêmea tigrada Athena Faruck do Maranguape em área verde livre na Mata Atlântica em Aritaguá, Ilhéus, Bahia"
-                width="800"
-                height="1000"
-                loading="lazy"
-                decoding="async"
-              />
+              <picture>
+                <source
+                  type="image/avif"
+                  srcset="/assets/img/web/fila-brasileiro-athena-tigrado-gramado-640.avif 640w, /assets/img/web/fila-brasileiro-athena-tigrado-gramado-1200.avif 1200w"
+                  sizes="(max-width: 639px) 92vw, (max-width: 1179px) 46vw, 24vw"
+                />
+                <source
+                  type="image/webp"
+                  srcset="/assets/img/web/fila-brasileiro-athena-tigrado-gramado-640.webp 640w, /assets/img/web/fila-brasileiro-athena-tigrado-gramado-1200.webp 1200w"
+                  sizes="(max-width: 639px) 92vw, (max-width: 1179px) 46vw, 24vw"
+                />
+                <img
+                  class="pos-athena-gramado"
+                  src="/assets/img/web/fila-brasileiro-athena-tigrado-gramado-1200.webp"
+                  alt="Fila Brasileiro fêmea tigrada Athena Faruck do Maranguape em área verde livre na Mata Atlântica em Aritaguá, Ilhéus, Bahia"
+                  width="675"
+                  height="1200"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </picture>
             </div>
             <div class="dog-body">
               <div class="dog-meta-top">
@@ -570,15 +656,27 @@
           <!-- 6. Alkebulan -->
           <article class="dog-card reveal" data-sex="femea" data-coat="tigrado">
             <div class="dog-media">
-              <img
-                class="pos-ia-alkebulan"
-                src="/assets/img/web/modelo-ia-provisorio-fila-brasileiro-alkebulan-femea-tigrada.webp"
-                alt="Foto-modelo ilustrativa (IA) aguardando fotografia oficial do exemplar Alkebulan Faruck do Maranguape, fêmea tigrada"
-                width="800"
-                height="1000"
-                loading="lazy"
-                decoding="async"
-              />
+              <picture>
+                <source
+                  type="image/avif"
+                  srcset="/assets/img/web/modelo-ia-alkebulan-tigrada-640.avif 640w, /assets/img/web/modelo-ia-alkebulan-tigrada-1200.avif 1200w"
+                  sizes="(max-width: 639px) 92vw, (max-width: 1179px) 46vw, 24vw"
+                />
+                <source
+                  type="image/webp"
+                  srcset="/assets/img/web/modelo-ia-alkebulan-tigrada-640.webp 640w, /assets/img/web/modelo-ia-alkebulan-tigrada-1200.webp 1200w"
+                  sizes="(max-width: 639px) 92vw, (max-width: 1179px) 46vw, 24vw"
+                />
+                <img
+                  class="pos-ia-alkebulan"
+                  src="/assets/img/web/modelo-ia-alkebulan-tigrada-1200.webp"
+                  alt="Foto-modelo ilustrativa (IA) aguardando fotografia oficial do exemplar Alkebulan Faruck do Maranguape, fêmea tigrada"
+                  width="900"
+                  height="1200"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </picture>
               <div class="dog-ai-badge">Foto-modelo ilustrativa (IA) — aguardando fotografia oficial do exemplar</div>
             </div>
             <div class="dog-body">
@@ -610,15 +708,27 @@
           <!-- 7. Esmeralda -->
           <article class="dog-card reveal" data-sex="femea" data-coat="dourado">
             <div class="dog-media">
-              <img
-                class="pos-esmeralda-lagoa"
-                src="/assets/img/web/fila-brasileiro-esmeralda-femea-dourado-lagoa-guardioes-do-conduru.webp"
-                alt="Fila Brasileiro fêmea dourada Esmeralda do Sumauma observando a lagoa natural em Aritaguá, Ilhéus, Bahia"
-                width="800"
-                height="1000"
-                loading="lazy"
-                decoding="async"
-              />
+              <picture>
+                <source
+                  type="image/avif"
+                  srcset="/assets/img/web/fila-brasileiro-esmeralda-dourado-lagoa-640.avif 640w, /assets/img/web/fila-brasileiro-esmeralda-dourado-lagoa-1200.avif 1200w"
+                  sizes="(max-width: 639px) 92vw, (max-width: 1179px) 46vw, 24vw"
+                />
+                <source
+                  type="image/webp"
+                  srcset="/assets/img/web/fila-brasileiro-esmeralda-dourado-lagoa-640.webp 640w, /assets/img/web/fila-brasileiro-esmeralda-dourado-lagoa-1200.webp 1200w"
+                  sizes="(max-width: 639px) 92vw, (max-width: 1179px) 46vw, 24vw"
+                />
+                <img
+                  class="pos-esmeralda-lagoa"
+                  src="/assets/img/web/fila-brasileiro-esmeralda-dourado-lagoa-1200.webp"
+                  alt="Fila Brasileiro fêmea dourada Esmeralda do Sumauma observando a lagoa natural em Aritaguá, Ilhéus, Bahia"
+                  width="1200"
+                  height="675"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </picture>
             </div>
             <div class="dog-body">
               <div class="dog-meta-top">
@@ -649,15 +759,27 @@
           <!-- 8. Bagheera -->
           <article class="dog-card reveal" data-sex="femea" data-coat="preto">
             <div class="dog-media">
-              <img
-                class="pos-ia-bagheera"
-                src="/assets/img/web/modelo-ia-provisorio-fila-brasileiro-bagheera-femea-preta.webp"
-                alt="Foto-modelo ilustrativa (IA) aguardando fotografia oficial do exemplar Bagheera Faruck do Maranguape, fêmea preta"
-                width="800"
-                height="1000"
-                loading="lazy"
-                decoding="async"
-              />
+              <picture>
+                <source
+                  type="image/avif"
+                  srcset="/assets/img/web/modelo-ia-bagheera-preta-640.avif 640w, /assets/img/web/modelo-ia-bagheera-preta-1200.avif 1200w"
+                  sizes="(max-width: 639px) 92vw, (max-width: 1179px) 46vw, 24vw"
+                />
+                <source
+                  type="image/webp"
+                  srcset="/assets/img/web/modelo-ia-bagheera-preta-640.webp 640w, /assets/img/web/modelo-ia-bagheera-preta-1200.webp 1200w"
+                  sizes="(max-width: 639px) 92vw, (max-width: 1179px) 46vw, 24vw"
+                />
+                <img
+                  class="pos-ia-bagheera"
+                  src="/assets/img/web/modelo-ia-bagheera-preta-1200.webp"
+                  alt="Foto-modelo ilustrativa (IA) aguardando fotografia oficial do exemplar Bagheera Faruck do Maranguape, fêmea preta"
+                  width="900"
+                  height="1200"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </picture>
               <div class="dog-ai-badge">Foto-modelo ilustrativa (IA) — aguardando fotografia oficial do exemplar</div>
             </div>
             <div class="dog-body">
@@ -709,14 +831,26 @@
           </div>
 
           <div class="media aspect-4-5 reveal">
-            <img
-              src="/assets/img/web/fila-brasileiro-isis-femea-baio-sol-guardioes-do-conduru.webp"
-              alt="Matriz de Fila Brasileiro baia Isis Faruck do Maranguape sob luz natural na Mata Atlântica baiana"
-              width="800"
-              height="1000"
-              loading="lazy"
-              decoding="async"
-            />
+            <picture>
+              <source
+                type="image/avif"
+                srcset="/assets/img/web/fila-brasileiro-isis-baio-sol-640.avif 640w, /assets/img/web/fila-brasileiro-isis-baio-sol-1200.avif 1200w"
+                sizes="(max-width: 859px) 92vw, 44vw"
+              />
+              <source
+                type="image/webp"
+                srcset="/assets/img/web/fila-brasileiro-isis-baio-sol-640.webp 640w, /assets/img/web/fila-brasileiro-isis-baio-sol-1200.webp 1200w"
+                sizes="(max-width: 859px) 92vw, 44vw"
+              />
+              <img
+                src="/assets/img/web/fila-brasileiro-isis-baio-sol-1200.webp"
+                alt="Matriz de Fila Brasileiro baia Isis Faruck do Maranguape sob luz natural na Mata Atlântica baiana"
+                width="675"
+                height="1200"
+                loading="lazy"
+                decoding="async"
+              />
+            </picture>
             <div class="media-frame"></div>
           </div>
         </div>
@@ -965,16 +1099,28 @@
 
     <!-- BLOCO 7: CTA FINAL -->
     <section class="cta-strip" id="contato">
-      <img
-        class="cta-bg-img"
-        src="/assets/img/web/fila-brasileiro-guardioes-do-conduru-hero.webp"
-        alt=""
-        aria-hidden="true"
-        width="1920"
-        height="1080"
-        loading="lazy"
-        decoding="async"
-      />
+      <picture class="cta-bg" aria-hidden="true">
+        <source
+          type="image/avif"
+          srcset="/assets/img/web/fila-brasileiro-hero-800.avif 800w, /assets/img/web/fila-brasileiro-hero-1600.avif 1600w"
+          sizes="100vw"
+        />
+        <source
+          type="image/webp"
+          srcset="/assets/img/web/fila-brasileiro-hero-800.webp 800w, /assets/img/web/fila-brasileiro-hero-1600.webp 1600w"
+          sizes="100vw"
+        />
+        <img
+          class="cta-bg-img"
+          src="/assets/img/web/fila-brasileiro-hero-1600.webp"
+          alt=""
+          aria-hidden="true"
+          width="1600"
+          height="900"
+          loading="lazy"
+          decoding="async"
+        />
+      </picture>
       <div class="cta-overlay"></div>
 
       <div class="wrap reveal">
@@ -1045,7 +1191,9 @@
       <button type="button" class="lb-btn lb-prev" id="lbPrev" aria-label="Imagem anterior">&#10094;</button>
       <figure class="lightbox-figure">
         <div class="lb-vogue-title" aria-hidden="true">CONDURU</div>
-        <img class="lightbox-main-img" id="lbImg" src="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA=" alt="Fila Brasileiro — Galeria Guardiões do Conduru" />
+        <picture id="lbPicture">
+          <img class="lightbox-main-img" id="lbImg" src="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA=" alt="Fila Brasileiro — Galeria Guardiões do Conduru" width="1200" height="900" decoding="async" />
+        </picture>
         <figcaption class="lb-cap" id="lbCap">Guardiões do Conduru</figcaption>
         <div class="lb-vogue-sub" aria-hidden="true">CRIAÇÃO ESPECIALIZADA</div>
       </figure>

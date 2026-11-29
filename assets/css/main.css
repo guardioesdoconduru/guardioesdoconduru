@@ -521,6 +521,13 @@ img {
   overflow: hidden;
 }
 
+.hero-picture,
+.hero-media picture {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
 .hero-img {
   width: 100%;
   height: 100%;
@@ -707,6 +714,12 @@ img {
   overflow: hidden;
   aspect-ratio: 5 / 6;
   background: var(--sand-2);
+}
+
+.media picture {
+  display: block;
+  width: 100%;
+  height: 100%;
 }
 
 .media img {
@@ -944,6 +957,13 @@ img {
   aspect-ratio: 4 / 5;
   overflow: hidden;
   background: var(--ink);
+}
+
+.dog-media picture,
+.card-media picture {
+  display: block;
+  width: 100%;
+  height: 100%;
 }
 
 :where(.dog-media) img {
@@ -1259,6 +1279,12 @@ img {
   border-color: rgba(216, 185, 132, 0.52);
 }
 
+.carousel-slide picture {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
 :where(.carousel-slide) img {
   width: 100%;
   height: 100%;
@@ -1474,6 +1500,13 @@ img {
   position: relative;
 }
 
+.lightbox-figure picture {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  max-width: 100%;
+}
+
 .lightbox img.lightbox-main-img {
   max-width: 100%;
   max-height: 54vh;
@@ -1578,6 +1611,13 @@ img {
   flex-shrink: 0;
   opacity: 0.48;
   transition: opacity 0.25s var(--ease), border-color 0.25s var(--ease);
+}
+
+.lightbox-thumb-btn picture {
+  display: block;
+  width: 44px;
+  height: 44px;
+  line-height: 0;
 }
 
 .lightbox-thumb-btn.active,
@@ -1819,14 +1859,21 @@ details[open] summary.faq-question::after {
   color: var(--sand);
 }
 
-.cta-bg-img {
+.cta-bg {
   position: absolute;
   inset: 0;
+  z-index: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.cta-bg-img {
   width: 100%;
   height: 100%;
   object-fit: cover;
   object-position: center 48%;
-  z-index: 0;
   opacity: 0.36;
 }
 

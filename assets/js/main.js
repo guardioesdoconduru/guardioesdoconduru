@@ -123,71 +123,149 @@ document.documentElement.classList.replace('no-js', 'js');
   }
 
   /* ===== EDITORIAL CAROUSEL & ACCESSIBLE LIGHTBOX (9 REAL PHOTOS ONLY) ===== */
+  const IMG_BASE = '/assets/img/web/';
   const galleryData = [
     {
-      src: '/assets/img/web/fila-brasileiro-eitan-macho-dourado-retrato-guardioes-do-conduru.webp',
+      slug: 'fila-brasileiro-eitan-dourado-retrato',
+      width: 675,
+      height: 1200,
       alt: 'Retrato do Fila Brasileiro macho dourado Eitan Faruck do Maranguape — Guardiões do Conduru',
       cap: 'Eitan Faruck do Maranguape · Dourado · Nobreza de expressão',
       posClass: 'pos-eitan-retrato',
       vogue: false
     },
     {
-      src: '/assets/img/web/fila-brasileiro-isis-femea-baio-sol-guardioes-do-conduru.webp',
+      slug: 'fila-brasileiro-isis-baio-sol',
+      width: 675,
+      height: 1200,
       alt: 'Matriz de Fila Brasileiro baia Isis Faruck do Maranguape sob luz natural na Mata Atlântica baiana',
       cap: 'Isis Faruck do Maranguape · Baio · Serenidade na Mata Atlântica',
       posClass: '',
       vogue: true
     },
     {
-      src: '/assets/img/web/fila-brasileiro-balthazar-macho-tigrado-perfil-guardioes-do-conduru.webp',
+      slug: 'fila-brasileiro-balthazar-tigrado-perfil',
+      width: 675,
+      height: 1200,
       alt: 'Fila Brasileiro macho tigrado Balthazar Faruck do Maranguape em postura atenta à beira da lagoa — Guardiões do Conduru',
       cap: 'Balthazar Faruck do Maranguape · Tigrado · Presença à beira da lagoa',
       posClass: 'pos-balthazar-perfil',
       vogue: false
     },
     {
-      src: '/assets/img/web/fila-brasileiro-eitan-macho-dourado-lagoa-guardioes-do-conduru.webp',
+      slug: 'fila-brasileiro-eitan-dourado-lagoa',
+      width: 675,
+      height: 1200,
       alt: 'Fila Brasileiro dourado Eitan Faruck do Maranguape caminhando livre às margens da lagoa natural na Bahia',
       cap: 'Eitan Faruck do Maranguape · Liberdade na Lagoa Encantada',
       posClass: 'pos-eitan-lagoa',
       vogue: false
     },
     {
-      src: '/assets/img/web/fila-brasileiro-athena-femea-tigrado-gramado-guardioes-do-conduru.webp',
+      slug: 'fila-brasileiro-athena-tigrado-gramado',
+      width: 675,
+      height: 1200,
       alt: 'Fila Brasileiro fêmea tigrada Athena Faruck do Maranguape em área verde livre em Aritaguá, Ilhéus, Bahia',
       cap: 'Athena Faruck do Maranguape · Tigrado · Vigilância em solo natural',
       posClass: 'pos-athena-gramado',
       vogue: false
     },
     {
-      src: '/assets/img/web/fila-brasileiro-esmeralda-femea-dourado-lagoa-guardioes-do-conduru.webp',
+      slug: 'fila-brasileiro-esmeralda-dourado-lagoa',
+      width: 1200,
+      height: 675,
       alt: 'Fila Brasileiro fêmea dourada Esmeralda do Sumauma observando a lagoa natural em Aritaguá, Ilhéus, Bahia',
       cap: 'Esmeralda do Sumauma · Dourado · Outcross estratégico diante da lagoa',
       posClass: 'pos-esmeralda-lagoa',
       vogue: false
     },
     {
-      src: '/assets/img/web/fila-brasileiro-eitan-macho-dourado-deitado-guardioes-do-conduru.webp',
+      slug: 'fila-brasileiro-eitan-dourado-deitado',
+      width: 675,
+      height: 1200,
       alt: 'Fila Brasileiro dourado Eitan Faruck do Maranguape em repouso na propriedade em Aritaguá, Ilhéus, Bahia',
       cap: 'Eitan Faruck do Maranguape · Ossatura densa e pelagem assentada',
       posClass: 'pos-eitan-retrato',
       vogue: false
     },
     {
-      src: '/assets/img/web/fila-brasileiro-isis-femea-baio-perfil-guardioes-do-conduru.webp',
+      slug: 'fila-brasileiro-isis-baio-perfil',
+      width: 1200,
+      height: 675,
       alt: 'Perfil da fêmea baia Isis Faruck do Maranguape com registro CBKC e FCI — Guardiões do Conduru',
       cap: 'Isis Faruck do Maranguape · Perfil clássico e equilíbrio nervoso',
       posClass: 'pos-isis-perfil',
       vogue: false
     },
     {
-      src: '/assets/img/web/fila-brasileiro-balthazar-macho-tigrado-lagoa-guardioes-do-conduru.webp',
+      slug: 'fila-brasileiro-balthazar-tigrado-lagoa',
+      width: 675,
+      height: 1200,
       alt: 'Fila Brasileiro tigrado Balthazar Faruck do Maranguape caminhando na margem da lagoa em Aritaguá, Bahia',
       cap: 'Balthazar Faruck do Maranguape · Passo fluido e território vivo',
       posClass: 'pos-balthazar-lagoa',
       vogue: false
     }
   ];
+
+  function createResponsivePicture(item, options) {
+    const {
+      sizes = '(max-width: 640px) 82vw, 400px',
+      alt = item.alt,
+      width = item.width,
+      height = item.height,
+      imgClass = '',
+      id = '',
+      thumbOnly = false,
+      loading = 'lazy'
+    } = options;
+
+    const picture = document.createElement('picture');
+
+    if (thumbOnly) {
+      const sourceAvif = document.createElement('source');
+      sourceAvif.type = 'image/avif';
+      sourceAvif.srcset = `${IMG_BASE}${item.slug}-640.avif`;
+
+      const img = document.createElement('img');
+      img.src = `${IMG_BASE}${item.slug}-640.webp`;
+      img.alt = alt;
+      img.width = width;
+      img.height = height;
+      img.loading = loading;
+      img.decoding = 'async';
+      if (imgClass) img.className = imgClass;
+
+      picture.append(sourceAvif, img);
+      return { picture, img };
+    }
+
+    const sourceAvif = document.createElement('source');
+    sourceAvif.type = 'image/avif';
+    sourceAvif.srcset = `${IMG_BASE}${item.slug}-640.avif 640w, ${IMG_BASE}${item.slug}-1200.avif 1200w`;
+    sourceAvif.sizes = sizes;
+
+    const sourceWebp = document.createElement('source');
+    sourceWebp.type = 'image/webp';
+    sourceWebp.srcset = `${IMG_BASE}${item.slug}-640.webp 640w, ${IMG_BASE}${item.slug}-1200.webp 1200w`;
+    sourceWebp.sizes = sizes;
+
+    const img = document.createElement('img');
+    img.src = `${IMG_BASE}${item.slug}-1200.webp`;
+    img.alt = alt;
+    img.width = width;
+    img.height = height;
+    img.loading = loading;
+    img.decoding = 'async';
+    if (id) img.id = id;
+    if (imgClass) img.className = imgClass;
+    if (item.posClass && imgClass !== 'lightbox-main-img') {
+      img.classList.add(item.posClass);
+    }
+
+    picture.append(sourceAvif, sourceWebp, img);
+    return { picture, img };
+  }
 
   const carousel = document.getElementById('carouselGaleria');
   const galleryTrack = document.getElementById('carouselTrack');
@@ -197,7 +275,8 @@ document.documentElement.classList.replace('no-js', 'js');
 
   const lb = document.getElementById('lightbox');
   const lbFigure = lb ? lb.querySelector('.lightbox-figure') : null;
-  const lbImg = document.getElementById('lbImg');
+  let lbPicture = document.getElementById('lbPicture');
+  let lbImg = document.getElementById('lbImg');
   const lbCap = document.getElementById('lbCap');
   const lbClose = document.getElementById('lbClose');
   const lbPrev = document.getElementById('lbPrev');
@@ -209,17 +288,26 @@ document.documentElement.classList.replace('no-js', 'js');
   let lastFocusedTrigger = null;
 
   function selectLightboxImage(index) {
-    if (!lbImg || !lbCap || !lbCounter || !lbFigure || !lbThumbsContainer) return;
+    if (!lbPicture || !lbCap || !lbCounter || !lbFigure || !lbThumbsContainer) return;
     const item = galleryData[index];
     if (!item) return;
 
     lbIndex = index;
     lbFigure.classList.toggle('vogue-lightbox', Boolean(item.vogue));
-    lbImg.classList.remove('active');
+    if (lbImg) lbImg.classList.remove('active');
 
     const applyMedia = () => {
-      lbImg.src = item.src;
-      lbImg.alt = item.alt;
+      const { picture, img } = createResponsivePicture(item, {
+        sizes: '(max-width: 768px) 90vw, 1200px',
+        imgClass: 'lightbox-main-img',
+        id: 'lbImg',
+        loading: 'eager'
+      });
+      picture.id = 'lbPicture';
+      lbPicture.replaceWith(picture);
+      lbPicture = picture;
+      lbImg = img;
+
       lbCap.textContent = item.cap;
       lbCounter.textContent = `${String(index + 1).padStart(2, '0')} / ${String(galleryData.length).padStart(2, '0')}`;
 
@@ -239,13 +327,15 @@ document.documentElement.classList.replace('no-js', 'js');
         });
       }
 
-      lbImg.classList.add('active');
+      window.requestAnimationFrame(() => {
+        if (lbImg) lbImg.classList.add('active');
+      });
     };
 
     if (prefersReducedMotion) {
       applyMedia();
     } else {
-      window.setTimeout(applyMedia, 110);
+      window.setTimeout(applyMedia, 100);
     }
   }
 
@@ -257,16 +347,16 @@ document.documentElement.classList.replace('no-js', 'js');
       btn.className = 'lightbox-thumb-btn';
       btn.setAttribute('aria-label', `Ver foto ${idx + 1}: ${item.cap}`);
 
-      const thumb = document.createElement('img');
-      thumb.src = item.src;
-      thumb.alt = '';
-      thumb.width = 44;
-      thumb.height = 44;
-      thumb.className = 'lightbox-thumb';
-      thumb.loading = 'lazy';
-      thumb.decoding = 'async';
+      const { picture } = createResponsivePicture(item, {
+        alt: '',
+        width: 44,
+        height: 44,
+        imgClass: 'lightbox-thumb',
+        thumbOnly: true,
+        loading: 'lazy'
+      });
 
-      btn.appendChild(thumb);
+      btn.appendChild(picture);
       btn.addEventListener('click', () => selectLightboxImage(idx));
       return btn;
     });
@@ -378,20 +468,19 @@ document.documentElement.classList.replace('no-js', 'js');
         slide.setAttribute('aria-label', `Ampliar fotografia ${index + 1}: ${item.cap}`);
       }
 
-      const img = document.createElement('img');
-      img.src = item.src;
-      img.alt = isClone ? '' : item.alt;
-      img.width = 400;
-      img.height = 500;
-      img.loading = 'lazy';
-      img.decoding = 'async';
-      if (item.posClass) img.classList.add(item.posClass);
+      const { picture } = createResponsivePicture(item, {
+        sizes: '(max-width: 640px) 82vw, 400px',
+        alt: isClone ? '' : item.alt,
+        width: item.width,
+        height: item.height,
+        loading: 'lazy'
+      });
 
       const caption = document.createElement('figcaption');
       caption.className = 'carousel-caption';
       caption.textContent = item.cap;
 
-      slide.appendChild(img);
+      slide.appendChild(picture);
       slide.appendChild(caption);
 
       if (item.vogue) {

@@ -1,0 +1,185 @@
+name: Guardiões do Conduru — Static & Security Checks
+
+on:
+  pull_request:
+    branches:
+      - main
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  validate-site:
+    name: Validar integridade, SEO, mídia e hardening
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout do repositório
+        uses: actions/checkout@v4
+
+      - name: Configurar Python 3
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Executar verificações estáticas e de segurança
+        run: |
+          python3 - <<'PY'
+          import json
+          import pathlib
+          import re
+          import sys
+          import xml.etree.ElementTree as ET
+
+          root = pathlib.Path(".")
+          errors = []
+
+          required_files = [
+              "index.html",
+              "privacidade.html",
+              "termos.html",
+              "_headers",
+              "robots.txt",
+              "sitemap.xml",
+              "README.md",
+              "CHANGELOG.md",
+              "SECURITY.md",
+              "assets/css/main.css",
+              "assets/js/main.js",
+              "assets/img/web/favicon.svg",
+              "assets/img/web/og-guardioes-do-conduru.jpg",
+          ]
+          for rel in required_files:
+              if not (root / rel).is_file():
+                  errors.append(f"Arquivo obrigatório ausente: {rel}")
+
+          html_files = ["index.html", "privacidade.html", "termos.html"]
+          site_files = html_files + [
+              "assets/css/main.css",
+              "assets/js/main.js",
+              "_headers",
+              "robots.txt",
+              "sitemap.xml",
+          ]
+
+          forbidden_patterns = [
+              (re.compile(r"lagoa-encantada\.vercel\.app", re.IGNORECASE), "URL legada da Vercel encontrada"),
+              (re.compile(r"(\./|/)Imagens/", re.IGNORECASE), "Referência legada a ./Imagens/ encontrada"),
+              (re.compile(r"PENDENTE\s+CLIENTE", re.IGNORECASE), "Marcador de pendência interna encontrado"),
+              (re.compile(r"\bcriadouro\b", re.IGNORECASE), "Termo proibido encontrado"),
+              (re.compile(r"retiro\s+zona\s+rural", re.IGNORECASE), "Endereço sensível da sede rural encontrado"),
+              (re.compile(r"sem-nome", re.IGNORECASE), "Mídia não identificada referenciada"),
+              (re.compile(r"\b\d{15}\b"), "Possível número completo de microchip (15 dígitos) encontrado"),
+          ]
+
+          asset_ref_re = re.compile(r"(/assets/[A-Za-z0-9_./-]+\.(?:avif|webp|jpg|jpeg|png|svg|css|js))")
+
+          for rel in site_files:
+              path = root / rel
+              if not path.is_file():
+                  continue
+              text = path.read_text(encoding="utf-8")
+
+              for pattern, desc in forbidden_patterns:
+                  if pattern.search(text):
+                      errors.append(f"{rel}: {desc}")
+
+              for match in asset_ref_re.findall(text):
+                  target = root / match.lstrip("/")
+                  if not target.is_file():
+                      errors.append(f"{rel}: ativo referenciado inexistente: {match}")
+
+          for rel in html_files:
+              path = root / rel
+              if not path.is_file():
+                  continue
+              html = path.read_text(encoding="utf-8")
+
+              if re.search(r"<style\b", html, re.IGNORECASE):
+                  errors.append(f"{rel}: tag <style> inline proibida")
+              if re.search(r"\sstyle\s*=", html, re.IGNORECASE):
+                  errors.append(f"{rel}: atributo style= inline proibido")
+
+              for script_tag in re.findall(r"<script\b([^>]*)>", html, re.IGNORECASE):
+                  is_external = re.search(r"\bsrc\s*=", script_tag, re.IGNORECASE)
+                  is_jsonld = re.search(r'type\s*=\s*["\']application/ld\+json["\']', script_tag, re.IGNORECASE)
+                  if not is_external and not is_jsonld:
+                      errors.append(f"{rel}: <script> executável inline proibido (<script {script_tag}>)")
+
+              for meta_check, label in [
+                  (r'<meta\s+name=["\']description["\']', "meta description"),
+                  (r'<link\s+rel=["\']canonical["\']', "link canonical"),
+                  (r'<meta\s+name=["\']robots["\']', "meta robots"),
+                  (r'/assets/img/web/favicon\.svg', "favicon SVG"),
+              ]:
+                  if not re.search(meta_check, html, re.IGNORECASE):
+                      errors.append(f"{rel}: {label} ausente")
+
+          js_path = root / "assets/js/main.js"
+          if js_path.is_file():
+              js_text = js_path.read_text(encoding="utf-8")
+              if "innerHTML" in js_text:
+                  errors.append("assets/js/main.js: uso de innerHTML detectado")
+              slugs = re.findall(r"slug:\s*'([^']+)'", js_text)
+              if len(slugs) != 9:
+                  errors.append(f"assets/js/main.js: esperados 9 slugs reais na galeria, encontrados {len(slugs)}")
+              for slug in slugs:
+                  for suffix in ["-640.avif", "-1200.avif", "-640.webp", "-1200.webp"]:
+                      img_file = root / "assets/img/web" / f"{slug}{suffix}"
+                      if not img_file.is_file():
+                          errors.append(f"assets/js/main.js: variante ausente para slug '{slug}': {img_file}")
+
+          idx_path = root / "index.html"
+          if idx_path.is_file():
+              idx_html = idx_path.read_text(encoding="utf-8")
+              ld_blocks = re.findall(
+                  r'<script\s+type=["\']application/ld\+json["\']>\s*(.*?)\s*</script>',
+                  idx_html,
+                  re.DOTALL | re.IGNORECASE,
+              )
+              if len(ld_blocks) != 1:
+                  errors.append(f"index.html: esperado 1 bloco JSON-LD, encontrados {len(ld_blocks)}")
+              else:
+                  try:
+                      data = json.loads(ld_blocks[0])
+                      graph = data.get("@graph", [])
+                      faq_nodes = [n for n in graph if n.get("@type") == "FAQPage"]
+                      if not faq_nodes:
+                          errors.append("index.html: FAQPage ausente no JSON-LD @graph")
+                      else:
+                          faq_entities = faq_nodes[0].get("mainEntity", [])
+                          visible_q = re.findall(r'<summary\s+class="faq-question">(.*?)</summary>', idx_html, re.DOTALL)
+                          if len(faq_entities) != 9 or len(visible_q) != 9:
+                              errors.append(
+                                  f"index.html: paridade FAQ esperada 9/9, obtido JSON-LD={len(faq_entities)} visível={len(visible_q)}"
+                              )
+                  except json.JSONDecodeError as exc:
+                      errors.append(f"index.html: JSON-LD inválido: {exc}")
+
+          headers_path = root / "_headers"
+          if headers_path.is_file():
+              hdr = headers_path.read_text(encoding="utf-8")
+              for line in hdr.splitlines():
+                  if line.strip().startswith("#"):
+                      errors.append("_headers: comentários # não são permitidos")
+              if "script-src 'self';" not in hdr:
+                  errors.append("_headers: diretiva script-src 'self' ausente")
+
+          sitemap_path = root / "sitemap.xml"
+          if sitemap_path.is_file():
+              try:
+                  ET.fromstring(sitemap_path.read_text(encoding="utf-8"))
+              except ET.ParseError as exc:
+                  errors.append(f"sitemap.xml: XML inválido: {exc}")
+
+          if errors:
+              print("FALHAS NA AUDITORIA DE CI:")
+              for err in errors:
+                  print(f" - {err}")
+              sys.exit(1)
+
+          print("CI OK: integridade de mídias AVIF/WebP, JSON-LD, CSP e higiene validadas com sucesso.")
+          PY
