@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+
+Disallow: /docs/
+Disallow: /originais-grandes/
+
+Sitemap: https://guardioesdoconduru.com/sitemap.xml
