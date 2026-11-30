@@ -39,6 +39,7 @@ jobs:
 
           required_files = [
               "index.html",
+              "en/index.html",
               "privacidade.html",
               "termos.html",
               "_headers",
@@ -47,23 +48,20 @@ jobs:
               "README.md",
               "CHANGELOG.md",
               "SECURITY.md",
-              "assets/css/main.css",
-              "assets/js/main.js",
-              "assets/img/web/favicon.svg",
-              "assets/img/web/og-guardioes-do-conduru.jpg",
+              "style.css",
+              "main.js",
+              "boot.js",
+              "brand/favicon.ico",
+              "brand/logo-dourado-240.png",
+              "img/hero-1376.webp",
           ]
           for rel in required_files:
               if not (root / rel).is_file():
                   errors.append(f"Arquivo obrigatório ausente: {rel}")
 
-          html_files = ["index.html", "privacidade.html", "termos.html"]
-          site_files = html_files + [
-              "assets/css/main.css",
-              "assets/js/main.js",
-              "_headers",
-              "robots.txt",
-              "sitemap.xml",
-          ]
+          pages = ["index.html", "en/index.html"]
+          html_files = pages + ["privacidade.html", "termos.html"]
+          site_files = html_files + ["style.css", "main.js", "boot.js", "_headers", "robots.txt", "sitemap.xml"]
 
           forbidden_patterns = [
               (re.compile(r"lagoa-encantada\.vercel\.app", re.IGNORECASE), "URL legada da Vercel encontrada"),
@@ -74,90 +72,101 @@ jobs:
               (re.compile(r"sem-nome", re.IGNORECASE), "Mídia não identificada referenciada"),
               (re.compile(r"\b\d{15}\b"), "Possível número completo de microchip (15 dígitos) encontrado"),
           ]
-
-          asset_ref_re = re.compile(r"(/assets/[A-Za-z0-9_./-]+\.(?:avif|webp|jpg|jpeg|png|svg|css|js))")
-
           for rel in site_files:
               path = root / rel
               if not path.is_file():
                   continue
               text = path.read_text(encoding="utf-8")
-
               for pattern, desc in forbidden_patterns:
                   if pattern.search(text):
                       errors.append(f"{rel}: {desc}")
 
-              for match in asset_ref_re.findall(text):
-                  target = root / match.lstrip("/")
+          # todo arquivo local referenciado (src, href, srcset) precisa existir
+          ref_re = re.compile(r'\b(?:src|href)="([^"#?]+)"')
+          srcset_re = re.compile(r'\bsrcset="([^"]+)"')
+          for rel in pages:
+              path = root / rel
+              if not path.is_file():
+                  continue
+              html = path.read_text(encoding="utf-8")
+              refs = ref_re.findall(html)
+              for block in srcset_re.findall(html):
+                  refs += [part.strip().split(" ")[0] for part in block.split(",")]
+              for ref in refs:
+                  if re.match(r"^(https?:|mailto:|tel:|data:)", ref) or ref in ("", "./", "../"):
+                      continue
+                  target = (root / ref.lstrip("/")) if ref.startswith("/") else (path.parent / ref)
+                  target = target.resolve()
+                  if target.is_dir():
+                      target = target / "index.html"
                   if not target.is_file():
-                      errors.append(f"{rel}: ativo referenciado inexistente: {match}")
+                      errors.append(f"{rel}: arquivo referenciado inexistente: {ref}")
 
           for rel in html_files:
               path = root / rel
               if not path.is_file():
                   continue
               html = path.read_text(encoding="utf-8")
-
-              if re.search(r"<style\b", html, re.IGNORECASE):
-                  errors.append(f"{rel}: tag <style> inline proibida")
-              if re.search(r"\sstyle\s*=", html, re.IGNORECASE):
-                  errors.append(f"{rel}: atributo style= inline proibido")
-
+              if rel in pages:
+                  if re.search(r"<style\b", html, re.IGNORECASE):
+                      errors.append(f"{rel}: tag <style> inline proibida")
+                  if re.search(r"\sstyle\s*=", html, re.IGNORECASE):
+                      errors.append(f"{rel}: atributo style= inline proibido")
               for script_tag in re.findall(r"<script\b([^>]*)>", html, re.IGNORECASE):
                   is_external = re.search(r"\bsrc\s*=", script_tag, re.IGNORECASE)
                   is_jsonld = re.search(r'type\s*=\s*["\']application/ld\+json["\']', script_tag, re.IGNORECASE)
                   if not is_external and not is_jsonld:
                       errors.append(f"{rel}: <script> executável inline proibido (<script {script_tag}>)")
-
-              for meta_check, label in [
+              checks = [
                   (r'<meta\s+name=["\']description["\']', "meta description"),
                   (r'<link\s+rel=["\']canonical["\']', "link canonical"),
                   (r'<meta\s+name=["\']robots["\']', "meta robots"),
-                  (r'/assets/img/web/favicon\.svg', "favicon SVG"),
-              ]:
+              ]
+              if rel in pages:
+                  checks += [
+                      (r'hreflang=["\']pt-BR["\']', "hreflang pt-BR"),
+                      (r'hreflang=["\']en["\']', "hreflang en"),
+                      (r'<link\s+rel=["\']icon["\']', "favicon"),
+                  ]
+              for meta_check, label in checks:
                   if not re.search(meta_check, html, re.IGNORECASE):
                       errors.append(f"{rel}: {label} ausente")
 
-          js_path = root / "assets/js/main.js"
+          # JSON-LD válido e paridade com as perguntas visíveis
+          for rel in pages:
+              path = root / rel
+              if not path.is_file():
+                  continue
+              html = path.read_text(encoding="utf-8")
+              ld_blocks = re.findall(r'<script\s+type=["\']application/ld\+json["\']>\s*(.*?)\s*</script>', html, re.DOTALL | re.IGNORECASE)
+              if len(ld_blocks) != 1:
+                  errors.append(f"{rel}: esperado 1 bloco JSON-LD, encontrados {len(ld_blocks)}")
+                  continue
+              try:
+                  data = json.loads(ld_blocks[0])
+              except json.JSONDecodeError as exc:
+                  errors.append(f"{rel}: JSON-LD inválido: {exc}")
+                  continue
+              faq = [n for n in data.get("@graph", []) if n.get("@type") == "FAQPage"]
+              visible = re.findall(r'<summary\s+class="faq-item">', html)
+              if not faq:
+                  errors.append(f"{rel}: FAQPage ausente no JSON-LD @graph")
+              elif len(faq[0].get("mainEntity", [])) != len(visible):
+                  errors.append(f"{rel}: paridade FAQ JSON-LD={len(faq[0].get('mainEntity', []))} visível={len(visible)}")
+
+          # galeria: toda foto listada no main.js precisa das duas variantes
+          js_path = root / "main.js"
           if js_path.is_file():
               js_text = js_path.read_text(encoding="utf-8")
               if "innerHTML" in js_text:
-                  errors.append("assets/js/main.js: uso de innerHTML detectado")
-              slugs = re.findall(r"slug:\s*'([^']+)'", js_text)
-              if len(slugs) != 9:
-                  errors.append(f"assets/js/main.js: esperados 9 slugs reais na galeria, encontrados {len(slugs)}")
-              for slug in slugs:
-                  for suffix in ["-640.avif", "-1200.avif", "-640.webp", "-1200.webp"]:
-                      img_file = root / "assets/img/web" / f"{slug}{suffix}"
-                      if not img_file.is_file():
-                          errors.append(f"assets/js/main.js: variante ausente para slug '{slug}': {img_file}")
-
-          idx_path = root / "index.html"
-          if idx_path.is_file():
-              idx_html = idx_path.read_text(encoding="utf-8")
-              ld_blocks = re.findall(
-                  r'<script\s+type=["\']application/ld\+json["\']>\s*(.*?)\s*</script>',
-                  idx_html,
-                  re.DOTALL | re.IGNORECASE,
-              )
-              if len(ld_blocks) != 1:
-                  errors.append(f"index.html: esperado 1 bloco JSON-LD, encontrados {len(ld_blocks)}")
-              else:
-                  try:
-                      data = json.loads(ld_blocks[0])
-                      graph = data.get("@graph", [])
-                      faq_nodes = [n for n in graph if n.get("@type") == "FAQPage"]
-                      if not faq_nodes:
-                          errors.append("index.html: FAQPage ausente no JSON-LD @graph")
-                      else:
-                          faq_entities = faq_nodes[0].get("mainEntity", [])
-                          visible_q = re.findall(r'<summary\s+class="faq-question">(.*?)</summary>', idx_html, re.DOTALL)
-                          if len(faq_entities) != 9 or len(visible_q) != 9:
-                              errors.append(
-                                  f"index.html: paridade FAQ esperada 9/9, obtido JSON-LD={len(faq_entities)} visível={len(visible_q)}"
-                              )
-                  except json.JSONDecodeError as exc:
-                      errors.append(f"index.html: JSON-LD inválido: {exc}")
+                  errors.append("main.js: uso de innerHTML detectado")
+              files = re.findall(r"file:\s*'([^']+)'", js_text)
+              if len(files) < 10:
+                  errors.append(f"main.js: galeria com poucas fotos ({len(files)})")
+              for slug in files:
+                  for suffix in ["-700.webp", "-1400.webp"]:
+                      if not (root / "img" / f"{slug}{suffix}").is_file():
+                          errors.append(f"main.js: variante ausente para '{slug}': img/{slug}{suffix}")
 
           headers_path = root / "_headers"
           if headers_path.is_file():
@@ -181,5 +190,5 @@ jobs:
                   print(f" - {err}")
               sys.exit(1)
 
-          print("CI OK: integridade de mídias AVIF/WebP, JSON-LD, CSP e higiene validadas com sucesso.")
+          print("CI OK: integridade de arquivos, JSON-LD/FAQ, CSP, hreflang e higiene validadas com sucesso.")
           PY

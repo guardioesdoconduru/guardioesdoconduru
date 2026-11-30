@@ -1,5 +1,13 @@
 # Changelog — Guardiões do Conduru
 
+## [2026-11-30] Nova versão do site (design Lagoa + conteúdo verificado)
+- Novo index.html sobre o design system Lagoa Encantada, com conteúdo verificado (Padrão FCI nº 225, CBKC).
+- Versão em inglês em /en/ com hreflang pt-BR / en / x-default; sitemap atualizado.
+- Busca no site (PT/EN), menu editorial com seletor PT | EN, galeria com teclado e gestos.
+- Plantel 4×2, FAQ com 11 perguntas e schema FAQPage; favicons e logos em /brand/.
+- CI reescrito para a nova estrutura (CSP sem inline, sem innerHTML, referências locais, JSON-LD/FAQ, hreflang).
+
+
 Todas as alterações relevantes do website de produção serão documentadas neste arquivo.
 
 O formato segue a convenção [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e [Versionamento Semântico](https://semver.org/lang/pt-BR/).
