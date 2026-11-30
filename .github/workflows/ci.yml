@@ -174,8 +174,15 @@ jobs:
               for line in hdr.splitlines():
                   if line.strip().startswith("#"):
                       errors.append("_headers: comentários # não são permitidos")
-              if "script-src 'self';" not in hdr:
+              m = re.search(r"script-src ([^;]+);", hdr)
+              if not m or not m.group(1).startswith("'self'"):
                   errors.append("_headers: diretiva script-src 'self' ausente")
+              elif re.search(r"'unsafe-inline'|'unsafe-eval'|\*", m.group(1)):
+                  errors.append("_headers: script-src não pode ter 'unsafe-inline', 'unsafe-eval' ou curinga")
+              else:
+                  extra = [o for o in m.group(1).split()[1:] if o != "https://static.cloudflareinsights.com"]
+                  if extra:
+                      errors.append(f"_headers: origens de script não autorizadas: {extra}")
 
           sitemap_path = root / "sitemap.xml"
           if sitemap_path.is_file():

@@ -1102,3 +1102,22 @@ html.search-lock .float-wa { display: none; }
 .band-sand { background: var(--sand-2); }
 .fine a { color: rgba(244,241,234,0.75); text-decoration: underline; text-underline-offset: 3px; }
 .fine a:hover { color: var(--gold-2); }
+
+
+/* Instagram: cabeçalho, menu do celular e rodapé */
+.ig-btn { display: grid; place-items: center; padding: 6px; color: var(--sand); transition: color 0.3s; }
+.ig-btn svg, .foot-ig svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.4; }
+.ig-btn .ig-dot, .foot-ig .ig-dot { fill: currentColor; stroke: none; }
+.ig-btn:hover { color: var(--gold-2); }
+.mobile-ig { font-family: var(--sans); font-size: 0.85rem; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(244,241,234,0.75); }
+.foot-col { display: flex; flex-direction: column; gap: 1.1rem; }
+.foot-ig { display: inline-flex; align-items: center; gap: 0.6rem; color: rgba(244,241,234,0.85) !important; font-size: 0.88rem; letter-spacing: 0.04em; width: fit-content; }
+.foot-ig:hover { color: var(--gold-2) !important; }
+@media (max-width: 480px) { .ig-btn { display: none; } }
+
+/* com o ícone do Instagram, o menu completo precisa de mais largura */
+@media (max-width: 1360px) {
+  .nav { display: none; }
+  .menu-toggle { display: flex; margin-left: 1rem; }
+  .header-tools { margin-left: auto; }
+}
